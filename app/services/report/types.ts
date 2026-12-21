@@ -14,6 +14,8 @@ export interface YearData {
   ownerSalary: number;
   /** Bottom-line profit as printed in the report (negative = loss). null when not available */
   reportedProfit: number | null;
+  /** Months covered by the document (12 = full year). Averages and trends scale partial years to 12 months. */
+  months?: number;
 }
 
 export interface YearRow extends YearData {

@@ -10,6 +10,9 @@ export const num = (v: any): number => {
 const round = (n: number) => Math.round(n);
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 
+/** Factor that turns a partial-period figure into a full-year equivalent */
+const ann = (r: { months?: number }) => (r.months && r.months > 0 && r.months < 12 ? 12 / r.months : 1);
+
 export function buildRows(years: YearData[]): YearRow[] {
   return years.map((y) => {
     const totalIncomes = y.income + y.additionalIncome;
@@ -58,7 +61,7 @@ function direction(values: number[]): Dir {
 
 export function computeTrends(rows: YearRow[]): Trends | null {
   if (rows.length < 2) return null;
-  const pick = (f: (r: YearRow) => number) => direction(rows.map(f));
+  const pick = (f: (r: YearRow) => number) => direction(rows.map((r) => f(r) * ann(r)));
   const t = (d: Dir, subject: string, stable: string) =>
     d === 'up' ? `${subject} במגמת עלייה` : d === 'down' ? `${subject} במגמת ירידה` : `${subject} ${stable}`;
   return {
@@ -81,8 +84,8 @@ export function computeProfitability(opts: {
   let annualIncome: number | null;
   let businessProfit: number | null;
   if (rows && rows.length) {
-    annualIncome = round(avg(rows.map((r) => r.income)));
-    businessProfit = round(avg(rows.map((r) => (r.reportedProfit !== null ? r.reportedProfit : r.totalProfit))));
+    annualIncome = round(avg(rows.map((r) => r.income * ann(r))));
+    businessProfit = round(avg(rows.map((r) => (r.reportedProfit !== null ? r.reportedProfit : r.totalProfit) * ann(r))));
   } else {
     annualIncome = formAnnualRevenue || null;
     businessProfit = formBusinessProfit || null;

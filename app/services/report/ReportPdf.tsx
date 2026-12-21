@@ -64,6 +64,19 @@ const Bullet = ({ text, color }: { text: string; color: string }) => (
   </View>
 );
 
+/** Trend sentence with the direction word coloured: ירידה red, עלייה green. */
+const TrendLine = ({ text }: { text: string }) => {
+  const m = text.match(/^(.*?)(ירידה|עלייה)$/);
+  if (!m) return <Text style={[s.p, { marginBottom: 4 }]}>{text}</Text>;
+  // Two separate Text nodes in an RTL row: nested coloured spans are mis-ordered by react-pdf's bidi handling.
+  return (
+    <View style={[s.row, { marginBottom: 4 }]}>
+      <Text style={s.p}>{m[1].trimEnd()}</Text>
+      <Text style={[s.p, { marginRight: 3, color: m[2] === 'ירידה' ? C.red : C.green, fontWeight: 700 }]}>{m[2]}</Text>
+    </View>
+  );
+};
+
 const money = (n: number | null) => (n === null ? '—' : `₪ ${fmt(n)}`);
 
 function ReportDocument({ r }: { r: ReportData }) {
@@ -194,7 +207,7 @@ function ReportDocument({ r }: { r: ReportData }) {
           <View>
             <Text style={s.h2}>מגמות</Text>
             {[r.trends.income, r.trends.costOfGoods, r.trends.grossProfit, r.trends.admin, r.trends.totalProfit].map((t, i) => (
-              <Text key={i} style={[s.p, { marginBottom: 4 }]}>{t}</Text>
+              <TrendLine key={i} text={t} />
             ))}
           </View>
         )}

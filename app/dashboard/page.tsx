@@ -8,7 +8,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useAssessmentPermissions } from '../hooks/useAssessmentPermissions';
 import { getUserAssessments } from '../utils/api';
 import { Assessment } from '../types/assessment';
-import { FiPlus, FiFileText, FiAlertCircle, FiCheckCircle, FiClock, FiBarChart } from 'react-icons/fi';
+import { FiPlus, FiFileText, FiAlertCircle, FiCheckCircle, FiClock, FiBarChart, FiDownload } from 'react-icons/fi';
 
 type AssessmentStatus = 'draft' | 'submitted' | 'processing' | 'completed' | 'analyzed' | 'submitted_to_webhook';
 
@@ -25,6 +25,7 @@ export default function Dashboard() {
   const [assessments, setAssessments] = useState<DashboardAssessment[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [reports, setReports] = useState<Record<string, string>>({});
 
 
   // Handle authentication state
@@ -58,6 +59,10 @@ export default function Dashboard() {
         }
 
         setAssessments(fetchedAssessments || []);
+        fetch('/api/assessment/reports', { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : { reports: {} }))
+          .then((d) => mounted && setReports(d.reports || {}))
+          .catch(() => {});
       } catch (err) {
         if (!mounted) return;
         console.error('Error fetching assessments:', err);
@@ -226,7 +231,7 @@ export default function Dashboard() {
                <div className="flex justify-between items-center">
                  <div>
                    <p className="text-sm text-green-700 font-medium">הערכות שהושלמו</p>
-                   <p className="text-2xl font-bold text-green-900">{assessments.filter(a => a.status === 'completed').length}</p>
+                   <p className="text-2xl font-bold text-green-900">{assessments.filter(a => a.status === 'completed' || a.status === 'analyzed').length}</p>
                  </div>
                  <div className="h-12 w-12 rounded-full bg-green-100 flex items-center justify-center">
                    <FiCheckCircle className="text-green-600" size={24} />
@@ -336,6 +341,19 @@ export default function Dashboard() {
                       <div className="flex items-center text-sm text-gray-500 mt-4">
                         <span>נוצר ב-{formatDate(assessment.created_at || '')}</span>
                       </div>
+                      {assessment.id && reports[assessment.id] && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            window.open(reports[assessment.id as string], '_blank', 'noopener,noreferrer');
+                          }}
+                          className="mt-3 w-full flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-bold py-2 rounded-lg transition-colors"
+                        >
+                          <FiDownload /> הורדת הדוח (PDF)
+                        </button>
+                      )}
                     </div>
                   </div>
                 </Link>

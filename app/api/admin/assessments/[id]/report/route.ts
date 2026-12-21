@@ -26,6 +26,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
   try {
     const result = await runAssessmentAnalysis({
       assessmentId: params.id,
+      force: true,
       admin: Array.isArray(body?.years) && body.years.length ? { years: body.years } : undefined,
     });
     return NextResponse.json({ success: true, ...result });

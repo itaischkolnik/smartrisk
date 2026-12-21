@@ -25,6 +25,8 @@ interface RunOptions {
   assessmentId: string;
   /** Admin-entered financials. When present, no PDF is read. */
   admin?: AdminFinancialInput;
+  /** Re-run even if a finished/in-flight analysis exists */
+  force?: boolean;
 }
 
 export interface RunResult {
@@ -51,7 +53,7 @@ export async function runAssessmentAnalysis(opts: RunOptions): Promise<RunResult
     .from('analyses').select('id, status, pdf_url, updated_at, analysis_content')
     .eq('assessment_id', assessmentId).order('created_at', { ascending: false }).limit(1).maybeSingle();
 
-  if (existing && !opts.admin) {
+  if (existing && !opts.admin && !opts.force) {
     if (existing.status === 'completed' && existing.pdf_url) {
       return { status: 'completed', analysisId: existing.id, pdfUrl: existing.pdf_url, held: !!existing.analysis_content?.held };
     }
@@ -88,6 +90,7 @@ export async function runAssessmentAnalysis(opts: RunOptions): Promise<RunResult
     let years: YearData[] | null = null;
     let ownerSalary = num(fin.average_owner_salary);
     let fromDocuments = false;
+    const extraction: any[] = [];
     const notes: string[] = [];
 
     if (opts.admin?.years?.length) {
@@ -106,12 +109,20 @@ export async function runAssessmentAnalysis(opts: RunOptions): Promise<RunResult
         const results = await Promise.all(
           slots.map((f) => extractPnl(f.file_url, f.file_type || 'application/pdf').then((r) => ({ ok: true as const, f, r }), (e) => ({ ok: false as const, f, e }))),
         );
+        results.forEach((x) => extraction.push(x.ok ? { file: x.f.file_name, category: x.f.file_category, ...x.r } : { file: x.f.file_name, category: x.f.file_category, error: String((x as any).e?.message) }));
         const good = results.filter((x): x is Extract<typeof x, { ok: true }> => x.ok);
         results.filter((x) => !x.ok).forEach((x: any) => notes.push(`לא ניתן היה לקרוא את הקובץ ${x.f.file_name}: ${x.e?.message}`));
         results.forEach((x) => x.ok && x.r.confidence < 60 && notes.push(`רמת הביטחון בקריאת הקובץ ${x.f.file_name} נמוכה (${x.r.confidence}%) ולכן מומלץ לאמת את הנתונים.`));
+        good.forEach((g) => {
+          const y = g.r.data.year ?? 'לא ידועה';
+          if (g.r.periodMonths < 12) notes.push(`הדוח של שנת ${y} מכסה ${g.r.periodMonths} חודשים בלבד ולא שנה מלאה, ולכן הממוצעים והמגמות חושבו לפי שווה ערך לשנה מלאה (התאמה פרופורציונלית).`);
+          if (g.r.data.salaries === 0) notes.push(`בדוח של שנת ${y} לא נמצא פירוט משכורות, ולכן ההוצאות המנהליות עשויות לכלול שכר.`);
+          const base = Math.abs(g.r.data.income) || 1;
+          if (Math.abs(g.r.reconciliationDiff) / base > 0.01) notes.push(`בדוח של שנת ${y} קיים פער בין סכום הסעיפים לרווח המדווח, ומומלץ לאמת את הנתונים מול הדוח המקורי.`);
+        });
         if (good.length) {
           const fixed = fixSequentialYears(good.map((g) => ({ year: g.r.data.year, fileName: g.f.file_name })));
-          years = good.map((g, i) => ({ ...g.r.data, year: fixed[i] }));
+          years = good.map((g, i) => ({ ...g.r.data, year: fixed[i], months: g.r.periodMonths }));
         }
       }
       const f126 = byCat('form_126');
@@ -138,7 +149,7 @@ export async function runAssessmentAnalysis(opts: RunOptions): Promise<RunResult
     await stage('writing_summary');
     const narrative = await writeNarrative({
       sections: { ...sections, financial_notes: notes },
-      yearsSummary: rowsComputed && rowsComputed.map((r) => ({ year: r.year, income: r.income, additionalIncome: r.additionalIncome, costOfGoods: r.costOfGoods, grossProfit: r.grossProfit, adminExpenses: r.adminExpenses, salaries: r.salaries, reportedProfit: r.reportedProfit })),
+      yearsSummary: rowsComputed && rowsComputed.map((r) => ({ year: r.year, note_partial_year_if_under_12_months: extraction.find((e) => e.data?.year === r.year)?.periodMonths, income: r.income, additionalIncome: r.additionalIncome, costOfGoods: r.costOfGoods, grossProfit: r.grossProfit, adminExpenses: r.adminExpenses, salaries: r.salaries, reportedProfit: r.reportedProfit })),
     });
 
     // Monthly expenses for the working-capital figure: real average when documents exist, else the old default
@@ -193,7 +204,7 @@ export async function runAssessmentAnalysis(opts: RunOptions): Promise<RunResult
 
     await db.from('analyses').update({
       status: 'completed', pdf_url: pdfUrl, error_message: null, updated_at: new Date().toISOString(),
-      analysis_content: { stage: 'done', held, report, pdfPath: path },
+      analysis_content: { stage: 'done', held, report, pdfPath: path, extraction },
     }).eq('id', analysisId);
     await db.from('assessments').update({ status: held ? 'submitted_to_webhook' : 'analyzed', updated_at: new Date().toISOString() }).eq('id', assessmentId);
 
