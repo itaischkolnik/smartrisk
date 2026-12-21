@@ -6,6 +6,7 @@ import { extractOwnerSalary, extractPnl, writeNarrative } from './claude';
 import { normalizeSections, toWhatsAppChatId } from './normalize';
 import { renderReportPdf } from './ReportPdf';
 import { sendReportByWhatsApp } from './whatsapp';
+import { sendReportEmail } from './mail';
 
 const BUCKET = 'assessment-files';
 const STALE_MS = 6 * 60 * 1000;
@@ -15,6 +16,13 @@ export function serviceClient(): SupabaseClient {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error('Missing Supabase service credentials');
   return createClient(url, key, { auth: { persistSession: false } });
+}
+
+async function userEmail(db: SupabaseClient, userId: string): Promise<string | null> {
+  const { data: p } = await db.from('profiles').select('email').eq('id', userId).maybeSingle();
+  if (p?.email) return p.email;
+  const { data } = await db.auth.admin.getUserById(userId);
+  return data?.user?.email ?? null;
 }
 
 const missing = (v: any) => v === undefined || v === null || v === 'מידע חסר';
@@ -224,6 +232,21 @@ export async function runAssessmentAnalysis(opts: RunOptions): Promise<RunResult
       }
     }
 
+    // ---- Email (Resend) ----
+    const mailBase = { businessName: String(biz.business_name ?? ''), pdf, fileName, downloadUrl: pdfUrl };
+    const copyMail = process.env.REPORT_COPY_EMAIL;
+    if (copyMail) {
+      const r = await sendReportEmail({ ...mailBase, to: copyMail, internalCopy: held });
+      if (!r.ok) console.error('Email (admin copy) failed:', r.error);
+    }
+    if (!held) {
+      const to = await userEmail(db, userId);
+      if (to && to !== copyMail) {
+        const r = await sendReportEmail({ ...mailBase, to });
+        if (!r.ok) console.error('Email (user) failed:', r.error);
+      }
+    }
+
     return { status: 'completed', analysisId, pdfUrl, held };
   } catch (e: any) {
     console.error('Assessment analysis failed:', e);
@@ -243,4 +266,13 @@ export async function releaseReport(assessmentId: string) {
   const chatId = toWhatsAppChatId(p?.data?.mobile_phone);
   const name = a.analysis_content?.report?.fields?.['שם העסק'] ?? '';
   if (chatId) await sendReportByWhatsApp({ chatId, fileUrl: a.pdf_url, fileName: `ניתוח סיכון רכישת עסק - ${name}.pdf`, caption: `ניתוח סיכון רכישת עסק - ${name}` });
+  const { data: asmt } = await db.from('assessments').select('user_id').eq('id', assessmentId).single();
+  const to = asmt ? await userEmail(db, asmt.user_id) : null;
+  if (to) {
+    const res = await fetch(a.pdf_url);
+    if (res.ok) {
+      const r = await sendReportEmail({ to, businessName: String(name), pdf: Buffer.from(await res.arrayBuffer()), fileName: `ניתוח סיכון רכישת עסק - ${name}.pdf`, downloadUrl: a.pdf_url });
+      if (!r.ok) console.error('Email (release) failed:', r.error);
+    }
+  }
 }
