@@ -2,6 +2,9 @@
 const nextConfig = {
   experimental: {
     serverActions: true,
+    serverComponentsExternalPackages: ['@react-pdf/renderer'],
+    // Hebrew fonts are read from disk at runtime by the report PDF
+    outputFileTracingIncludes: { '/api/**/*': ['./public/fonts/**/*'] },
   },
   images: {
     domains: ['avatars.githubusercontent.com', 'lh3.googleusercontent.com'],

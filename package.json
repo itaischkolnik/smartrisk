@@ -12,6 +12,7 @@
     "migrate-assessments": "ts-node scripts/migrate-assessments.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "@hookform/resolvers": "^3.3.4",
     "@nivo/bar": "^0.88.0",
     "@nivo/core": "^0.88.0",

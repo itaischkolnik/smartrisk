@@ -3,7 +3,7 @@ import { Heebo } from "next/font/google";
 import "./globals.css";
 import { AuthClientProvider } from "./contexts/AuthClientContext";
 
-const heebo = Heebo({ subsets: ["hebrew", "latin"] });
+const heebo = Heebo({ subsets: ["hebrew", "latin"], variable: "--font-heebo", display: "swap" });
 
 export const metadata: Metadata = {
   viewport: {
@@ -21,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="he" dir="rtl">
+    <html lang="he" dir="rtl" className={heebo.variable}>
       <head>
         {/* Google Tag Manager */}
         <script dangerouslySetInnerHTML={{

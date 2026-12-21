@@ -6,8 +6,10 @@ import { FiMail, FiLock, FiAlertCircle, FiShield } from 'react-icons/fi';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { supabase } from '../utils/supabase';
+import PasswordToggle from '../components/common/PasswordToggle';
 
 const AdminLoginPage = () => {
+  const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -235,15 +237,16 @@ const AdminLoginPage = () => {
                     <input
                       id="password"
                       name="password"
-                      type="password"
+                      type={showPassword ? 'text' : 'password'}
                       autoComplete="current-password"
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="modern-input appearance-none rounded-xl relative block w-full px-4 py-4 pl-20 text-right placeholder-slate-500 focus:outline-none text-base"
+                      className="modern-input appearance-none rounded-xl relative block w-full px-4 py-4 pl-20 pr-12 text-right placeholder-slate-500 focus:outline-none text-base"
                       placeholder="הכנס את הסיסמה שלך"
                       dir="rtl"
                     />
+                  <PasswordToggle shown={showPassword} onToggle={() => setShowPassword(v => !v)} side="right" />
                   </div>
                 </div>
               </div>

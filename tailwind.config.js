@@ -53,7 +53,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        'heebo': ['Heebo', 'sans-serif'],
+        'heebo': ['var(--font-heebo)', 'Heebo', 'sans-serif'],
       },
     },
   },
