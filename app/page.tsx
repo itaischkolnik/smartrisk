@@ -1,67 +1,10 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Hero, { HeroActions } from './components/Hero';
 
 export default function Home() {
-  const [animatedNumbers, setAnimatedNumbers] = useState({
-    timeSavings: 0,
-    businessesAnalyzed: 0,
-    customerSatisfaction: 0,
-    riskAccuracy: 0
-  });
-  const [hasAnimated, setHasAnimated] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
-          
-          const animateNumbers = () => {
-            const duration = 2000; // 2 seconds
-            const steps = 60; // 60fps
-            const increment = 1 / steps;
-            
-            let progress = 0;
-            const timer = setInterval(() => {
-              progress += increment;
-              
-              if (progress >= 1) {
-                progress = 1;
-                clearInterval(timer);
-              }
-              
-              setAnimatedNumbers({
-                timeSavings: Math.floor(40 * progress),
-                businessesAnalyzed: Math.floor(2500 * progress),
-                customerSatisfaction: Math.floor(98 * progress),
-                riskAccuracy: Math.floor(95 * progress)
-              });
-            }, duration / steps);
-          };
-
-          // Start animation immediately when section comes into view
-          animateNumbers();
-        }
-      });
-    }, { threshold: 0.3 }); // Trigger when 30% of the section is visible
-
-    // Observe the statistics section
-    const statsSection = document.getElementById('stats-section');
-    if (statsSection) {
-      observer.observe(statsSection);
-    }
-
-    return () => {
-      if (statsSection) {
-        observer.unobserve(statsSection);
-      }
-    };
-  }, [hasAnimated]);
-
   return (
     <div className="min-h-screen flex flex-col font-heebo">
       <style jsx global>{`
@@ -146,62 +89,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Statistics Section */}
-        <section id="stats-section" className="py-16 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-blue-900 mb-4">הישגים מוכחים</h2>
-              <p className="text-xl text-gray-600">התוצאות שלנו מדברות בעד עצמן</p>
-            </div>
-            
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-8">
-              {/* Card 1 - Time Savings */}
-              <div className="bg-white rounded-lg shadow-lg p-4 md:p-6 text-center">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <i className="fas fa-clock text-2xl text-blue-600"></i>
-                </div>
-                <div className="text-3xl md:text-5xl font-bold text-gray-800 mb-2">
-                  {animatedNumbers.timeSavings}%
-                </div>
-                <p className="text-gray-600">חיסכון בזמן קבלת החלטות</p>
-              </div>
-
-              {/* Card 2 - Businesses Analyzed */}
-              <div className="bg-white rounded-lg shadow-lg p-4 md:p-6 text-center">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <i className="fas fa-file-alt text-2xl text-blue-600"></i>
-                </div>
-                <div className="text-3xl md:text-5xl font-bold text-gray-800 mb-2">
-                  {animatedNumbers.businessesAnalyzed}+
-                </div>
-                <p className="text-gray-600">עסקים שנותחו</p>
-              </div>
-
-              {/* Card 3 - Customer Satisfaction */}
-              <div className="bg-white rounded-lg shadow-lg p-4 md:p-6 text-center">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <i className="fas fa-check-circle text-2xl text-blue-600"></i>
-                </div>
-                <div className="text-3xl md:text-5xl font-bold text-gray-800 mb-2">
-                  {animatedNumbers.customerSatisfaction}%
-                </div>
-                <p className="text-gray-600">שביעות רצון לקוחות</p>
-              </div>
-
-              {/* Card 4 - Risk Analysis Accuracy */}
-              <div className="bg-white rounded-lg shadow-lg p-4 md:p-6 text-center">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <i className="fas fa-search text-2xl text-blue-600"></i>
-                </div>
-                <div className="text-3xl md:text-5xl font-bold text-gray-800 mb-2">
-                  {animatedNumbers.riskAccuracy}%
-                </div>
-                <p className="text-gray-600">דיוק בניתוח סיכונים</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* How it Works Section */}
         <section className="py-10 md:py-16 bg-gray-50">
           <div className="container mx-auto px-4">
@@ -247,99 +134,6 @@ export default function Home() {
                 </div>
                 <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-1 md:mb-3 text-right">קבלת דוח מפורט</h3>
                 <p className="text-gray-600 text-right">קבלו דוח מקיף עם תובנות והמלצות לגבי הסיכונים והכדאיות של רכישת העסק</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Testimonials Section */}
-        <section className="py-12">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <p className="text-xl text-primary font-semibold mb-2">לקוחות מרוצים</p>
-              <h2 className="text-4xl md:text-5xl font-bold mb-8 text-navy">מה אומרים עלינו</h2>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                אלפי לקוחות כבר השתמשו בשירות שלנו לקבלת החלטות עסקיות חכמות יותר
-              </p>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-white rounded-xl shadow-md p-6 hover:-translate-y-1 transition-all duration-300 relative">
-                <div className="flex items-start justify-between mb-6">
-                  <div className="flex items-center">
-                    <svg width="20" height="20" viewBox="0 0 24 24" className="mr-1">
-                      <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z" fill="#4285F4"/>
-                      <path d="M7.545,9.54v2.5H11.5L7.545,9.54z" fill="#EA4335" style={{ transform: "translate(0, 2)" }} />
-                      <path d="M12.5,16.5v-2.5H7.545L12.5,16.5z" fill="#FBBC05" style={{ transform: "translate(0, -2)" }} />
-                      <path d="M12.5,9.5v3h5.5L12.5,9.5z" fill="#34A853" style={{ transform: "translate(2, 0)" }} />
-                    </svg>
-                    {[...Array(5)].map((_, i) => (
-                      <svg key={i} xmlns="http://www.w3.org/2000/svg" className="w-4.5" style={{ height: '18.54px', color: '#FFD700' }} viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                      </svg>
-                    ))}
-                  </div>
-                </div>
-                <p className="text-gray-700 mb-6 text-lg leading-relaxed">"המערכת חסכה לי זמן רב בניתוח עסק שרציתי לרכוש, וחשפה סיכונים שלא הייתי מודע אליהם. השקעה מצוינת!"</p>
-                <div className="flex items-center">
-                  <img src="/images/profile1.jpg" alt="Customer" className="w-10 h-10 rounded-full mr-3" />
-                  <div>
-                    <p className="font-semibold text-gray-800">דוד כהן</p>
-                    <p className="text-sm text-gray-600">יזם עסקי</p>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="bg-white rounded-xl shadow-md p-6 hover:-translate-y-1 transition-all duration-300 relative">
-                <div className="flex items-start justify-between mb-6">
-                  <div className="flex items-center">
-                    <svg width="20" height="20" viewBox="0 0 24 24" className="mr-1">
-                      <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z" fill="#4285F4"/>
-                      <path d="M7.545,9.54v2.5H11.5L7.545,9.54z" fill="#EA4335" style={{ transform: "translate(0, 2)" }} />
-                      <path d="M12.5,16.5v-2.5H7.545L12.5,16.5z" fill="#FBBC05" style={{ transform: "translate(0, -2)" }} />
-                      <path d="M12.5,9.5v3h5.5L12.5,9.5z" fill="#34A853" style={{ transform: "translate(2, 0)" }} />
-                    </svg>
-                    {[...Array(5)].map((_, i) => (
-                      <svg key={i} xmlns="http://www.w3.org/2000/svg" className="w-4.5" style={{ height: '18.54px', color: '#FFD700' }} viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                      </svg>
-                    ))}
-                  </div>
-                </div>
-                <p className="text-gray-700 mb-6 text-lg leading-relaxed">"הניתוח היה מדויק להפליא וחסך לי אלפי שקלים על רכישה לא נכונה. ממליץ בחום!"</p>
-                <div className="flex items-center">
-                  <img src="/images/profile2.jpg" alt="Customer" className="w-10 h-10 rounded-full mr-3" />
-                  <div>
-                    <p className="font-semibold text-gray-800">שרה לוי</p>
-                    <p className="text-sm text-gray-600">משקיעה</p>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="bg-white rounded-xl shadow-md p-6 hover:-translate-y-1 transition-all duration-300 relative">
-                <div className="flex items-start justify-between mb-6">
-                  <div className="flex items-center">
-                    <svg width="20" height="20" viewBox="0 0 24 24" className="mr-1">
-                      <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z" fill="#4285F4"/>
-                      <path d="M7.545,9.54v2.5H11.5L7.545,9.54z" fill="#EA4335" style={{ transform: "translate(0, 2)" }} />
-                      <path d="M12.5,16.5v-2.5H7.545L12.5,16.5z" fill="#FBBC05" style={{ transform: "translate(0, -2)" }} />
-                      <path d="M12.5,9.5v3h5.5L12.5,9.5z" fill="#34A853" style={{ transform: "translate(2, 0)" }} />
-                    </svg>
-                    {[...Array(5)].map((_, i) => (
-                      <svg key={i} xmlns="http://www.w3.org/2000/svg" className="w-4.5" style={{ height: '18.54px', color: '#FFD700' }} viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                      </svg>
-                    ))}
-                  </div>
-                </div>
-                <p className="text-gray-700 mb-6 text-lg leading-relaxed">"שירות מקצועי ואמין. הניתוח היה מקיף ועזר לי לקבל החלטה מושכלת על רכישת עסק."</p>
-                <div className="flex items-center">
-                  <img src="/images/profile3.jpg" alt="Customer" className="w-10 h-10 rounded-full mr-3" />
-                  <div>
-                    <p className="font-semibold text-gray-800">משה רוזן</p>
-                    <p className="text-sm text-gray-600">בעל עסק</p>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
