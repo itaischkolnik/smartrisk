@@ -279,7 +279,6 @@ export default function Home() {
                       </svg>
                     ))}
                   </div>
-                  <span className="inline-block text-xs font-medium text-gray-400">לפני יום 1</span>
                 </div>
                 <p className="text-gray-700 mb-6 text-lg leading-relaxed">"המערכת חסכה לי זמן רב בניתוח עסק שרציתי לרכוש, וחשפה סיכונים שלא הייתי מודע אליהם. השקעה מצוינת!"</p>
                 <div className="flex items-center">
@@ -306,7 +305,6 @@ export default function Home() {
                       </svg>
                     ))}
                   </div>
-                  <span className="inline-block text-xs font-medium text-gray-400">לפני 3 ימים</span>
                 </div>
                 <p className="text-gray-700 mb-6 text-lg leading-relaxed">"הניתוח היה מדויק להפליא וחסך לי אלפי שקלים על רכישה לא נכונה. ממליץ בחום!"</p>
                 <div className="flex items-center">
@@ -333,7 +331,6 @@ export default function Home() {
                       </svg>
                     ))}
                   </div>
-                  <span className="inline-block text-xs font-medium text-gray-400">לפני שבוע</span>
                 </div>
                 <p className="text-gray-700 mb-6 text-lg leading-relaxed">"שירות מקצועי ואמין. הניתוח היה מקיף ועזר לי לקבל החלטה מושכלת על רכישת עסק."</p>
                 <div className="flex items-center">
