@@ -9,6 +9,7 @@ import { useAssessmentPermissions } from '../hooks/useAssessmentPermissions';
 import { getUserAssessments } from '../utils/api';
 import { Assessment } from '../types/assessment';
 import { FiPlus, FiFileText, FiAlertCircle, FiCheckCircle, FiClock, FiBarChart, FiDownload } from 'react-icons/fi';
+import { fileHref } from '../utils/files';
 
 type AssessmentStatus = 'draft' | 'submitted' | 'processing' | 'completed' | 'analyzed' | 'submitted_to_webhook';
 
@@ -347,7 +348,7 @@ export default function Dashboard() {
                           onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
-                            window.open(reports[assessment.id as string], '_blank', 'noopener,noreferrer');
+                            window.open(fileHref(reports[assessment.id as string]), '_blank', 'noopener,noreferrer');
                           }}
                           className="mt-3 w-full flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-bold py-2 rounded-lg transition-colors"
                         >

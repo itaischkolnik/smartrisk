@@ -1,3 +1,4 @@
+import { storagePath } from '../../utils/files';
 import { randomInt, randomUUID } from 'crypto';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { AdminFinancialInput, ReportData, YearData, SectionData } from './types';
@@ -9,6 +10,16 @@ import { sendReportByWhatsApp } from './whatsapp';
 import { sendReportEmail } from './mail';
 
 const BUCKET = 'assessment-files';
+const DAY = 24 * 60 * 60;
+
+/** The bucket is private: turns a stored file URL into one that works for a limited time. */
+async function signed(url: string, seconds: number): Promise<string> {
+  const path = storagePath(url);
+  if (!path) return url;
+  const { data, error } = await serviceClient().storage.from(BUCKET).createSignedUrl(path, seconds);
+  if (error || !data) throw new Error(`Cannot sign file link: ${error?.message}`);
+  return data.signedUrl;
+}
 const STALE_MS = 6 * 60 * 1000;
 
 export function serviceClient(): SupabaseClient {
@@ -115,7 +126,7 @@ export async function runAssessmentAnalysis(opts: RunOptions): Promise<RunResult
         await stage('reading_documents');
         fromDocuments = true;
         const results = await Promise.all(
-          slots.map((f) => extractPnl(f.file_url, f.file_type || 'application/pdf').then((r) => ({ ok: true as const, f, r }), (e) => ({ ok: false as const, f, e }))),
+          slots.map((f) => signed(f.file_url, 900).then((url) => extractPnl(url, f.file_type || 'application/pdf')).then((r) => ({ ok: true as const, f, r }), (e) => ({ ok: false as const, f, e }))),
         );
         results.forEach((x) => extraction.push(x.ok ? { file: x.f.file_name, category: x.f.file_category, ...x.r } : { file: x.f.file_name, category: x.f.file_category, error: String((x as any).e?.message) }));
         const good = results.filter((x): x is Extract<typeof x, { ok: true }> => x.ok);
@@ -137,7 +148,7 @@ export async function runAssessmentAnalysis(opts: RunOptions): Promise<RunResult
       if (f126) {
         await stage('reading_payroll');
         try {
-          const v = await extractOwnerSalary(f126.file_url, f126.file_type || 'application/pdf', String(biz.business_owner_full_name || ''));
+          const v = await extractOwnerSalary(await signed(f126.file_url, 900), f126.file_type || 'application/pdf', String(biz.business_owner_full_name || ''));
           if (v > 0) ownerSalary = v;
           else notes.push('לא נמצאה משכורת בעלים בטופס 126, ולכן נעשה שימוש בנתון שהוזן בשאלון.');
         } catch (e: any) {
@@ -217,23 +228,24 @@ export async function runAssessmentAnalysis(opts: RunOptions): Promise<RunResult
     await db.from('assessments').update({ status: held ? 'submitted_to_webhook' : 'analyzed', updated_at: new Date().toISOString() }).eq('id', assessmentId);
 
     // ---- WhatsApp ----
+    const linkForSending = await signed(pdfUrl, 30 * DAY);
     const caption = `ניתוח סיכון רכישת עסק - ${biz.business_name ?? ''}`;
     const fileName = `${caption}.pdf`;
     const copyTo = process.env.REPORT_COPY_WHATSAPP;
     if (copyTo) {
-      const r = await sendReportByWhatsApp({ chatId: `${copyTo.replace(/\D/g, '')}@c.us`, fileUrl: pdfUrl, fileName, caption });
+      const r = await sendReportByWhatsApp({ chatId: `${copyTo.replace(/\D/g, '')}@c.us`, fileUrl: linkForSending, fileName, caption });
       if (!r.ok) console.error('WhatsApp (admin copy) failed:', r.error);
     }
     if (!held) {
       const chatId = toWhatsAppChatId(personal.mobile_phone);
       if (chatId) {
-        const r = await sendReportByWhatsApp({ chatId, fileUrl: pdfUrl, fileName, caption });
+        const r = await sendReportByWhatsApp({ chatId, fileUrl: linkForSending, fileName, caption });
         if (!r.ok) console.error('WhatsApp (user) failed:', r.error);
       }
     }
 
     // ---- Email (Resend) ----
-    const mailBase = { businessName: String(biz.business_name ?? ''), pdf, fileName, downloadUrl: pdfUrl };
+    const mailBase = { businessName: String(biz.business_name ?? ''), pdf, fileName, downloadUrl: linkForSending };
     const copyMail = process.env.REPORT_COPY_EMAIL;
     if (copyMail) {
       const r = await sendReportEmail({ ...mailBase, to: copyMail, internalCopy: held });
@@ -262,16 +274,17 @@ export async function releaseReport(assessmentId: string) {
   if (!a?.pdf_url) throw new Error('No completed report');
   await db.from('analyses').update({ analysis_content: { ...a.analysis_content, held: false } }).eq('id', a.id);
   await db.from('assessments').update({ status: 'analyzed' }).eq('id', assessmentId);
+  const linkForSending = await signed(a.pdf_url, 30 * DAY);
   const { data: p } = await db.from('assessment_data').select('data').eq('assessment_id', assessmentId).eq('section', 'personal_details').maybeSingle();
   const chatId = toWhatsAppChatId(p?.data?.mobile_phone);
   const name = a.analysis_content?.report?.fields?.['שם העסק'] ?? '';
-  if (chatId) await sendReportByWhatsApp({ chatId, fileUrl: a.pdf_url, fileName: `ניתוח סיכון רכישת עסק - ${name}.pdf`, caption: `ניתוח סיכון רכישת עסק - ${name}` });
+  if (chatId) await sendReportByWhatsApp({ chatId, fileUrl: linkForSending, fileName: `ניתוח סיכון רכישת עסק - ${name}.pdf`, caption: `ניתוח סיכון רכישת עסק - ${name}` });
   const { data: asmt } = await db.from('assessments').select('user_id').eq('id', assessmentId).single();
   const to = asmt ? await userEmail(db, asmt.user_id) : null;
   if (to) {
-    const res = await fetch(a.pdf_url);
+    const res = await fetch(linkForSending);
     if (res.ok) {
-      const r = await sendReportEmail({ to, businessName: String(name), pdf: Buffer.from(await res.arrayBuffer()), fileName: `ניתוח סיכון רכישת עסק - ${name}.pdf`, downloadUrl: a.pdf_url });
+      const r = await sendReportEmail({ to, businessName: String(name), pdf: Buffer.from(await res.arrayBuffer()), fileName: `ניתוח סיכון רכישת עסק - ${name}.pdf`, downloadUrl: linkForSending });
       if (!r.ok) console.error('Email (release) failed:', r.error);
     }
   }

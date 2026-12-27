@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import PageHeader from '../components/PageHeader';
 
 export default function ArticlesPage() {
   return (
@@ -19,25 +20,10 @@ export default function ArticlesPage() {
       {/* Navbar */}
       <Navbar />
       
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-16 relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary-dark opacity-90"></div>
-          <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-primary-light opacity-10 animate-pulse"></div>
-          <div className="absolute bottom-10 right-20 w-96 h-96 rounded-full bg-secondary opacity-10 animate-pulse" style={{ animationDelay: '1s' }}></div>
-        </div>
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight text-white">
-              מאמרים מקצועיים
-            </h1>
-            <p className="text-xl mb-8 text-white opacity-90 leading-relaxed">
-              כאן תוכלו לקרוא מאמרים מקצועיים על קנייה ומכירה של עסקים, כיצד להימנע מסיכונים, טיפים למו"מ מוצלח, וכל מה שצריך לדעת לפני שמתחילים בעסקה
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        title="מאמרים מקצועיים"
+        subtitle={'כאן תוכלו לקרוא מאמרים מקצועיים על קנייה ומכירה של עסקים, כיצד להימנע מסיכונים, טיפים למו"מ מוצלח, וכל מה שצריך לדעת לפני שמתחילים בעסקה'}
+      />
 
       {/* Articles Section */}
       <section className="py-16 bg-white">

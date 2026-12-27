@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import AccessibilityPanel from './components/AccessibilityPanel';
+import Hero, { HeroActions } from './components/Hero';
 
 export default function Home() {
   const [animatedNumbers, setAnimatedNumbers] = useState({
@@ -78,93 +78,10 @@ export default function Home() {
       <Navbar />
       
       <main className="min-h-screen">
-        {/* Hero Section */}
-        <section className="relative bg-gradient-to-br from-blue-900 via-blue-800 to-purple-700 overflow-hidden">
-          {/* Background decorative elements */}
-          <div className="absolute inset-0">
-            {/* Large white circle */}
-            <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
-            {/* Large purple circle */}
-            <div className="absolute bottom-1/4 right-0 w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-3xl"></div>
-            {/* Small blue circles */}
-            <div className="absolute top-20 left-20 w-32 h-32 bg-blue-400/20 rounded-full blur-2xl"></div>
-            <div className="absolute bottom-32 left-16 w-24 h-24 bg-blue-300/20 rounded-full blur-xl"></div>
-          </div>
-
-          {/* Grid pattern */}
-          <div className="absolute inset-0 opacity-10" 
-              style={{ 
-                backgroundImage: 'linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, .1) 25%, rgba(255, 255, 255, .1) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, .1) 75%, rgba(255, 255, 255, .1) 76%, transparent 77%, transparent)',
-                backgroundSize: '50px 50px' 
-              }}>
-          </div>
-
-          {/* Content */}
-          <div className="relative z-10 container mx-auto px-4 pt-20 pb-4 md:pb-6 lg:pb-8">
-            {/* Main text content - full width above form */}
-            <div className="text-center mb-12">
-              <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight mb-6">
-                קבלו ניתוח מדויק לפני רכישת עסק
-              </h1>
-              <p className="text-xl lg:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto">
-                המערכת שתבצע עבורכם ניתוח סיכונים חכם לעסק שאתם שוקלים לרכוש – בעזרת AI, דוחות, ואקסלים שאתם מעלים. חכם, מהיר, אישי.
-              </p>
-            </div>
-
-            {/* Form and Image - centered layout */}
-            <div className="relative flex justify-center items-center">
-              {/* Form container - centered on mobile, positioned on desktop */}
-              <div className="bg-white rounded-2xl shadow-2xl p-6 md:p-8 lg:p-10 w-full max-w-md lg:max-w-lg lg:pl-32 relative mx-4 lg:mx-0 lg:ml-24">
-                <h3 className="text-xl md:text-2xl font-bold text-gray-900 text-right mb-6">
-                  השאירו פרטים לתיאום פגישה
-                </h3>
-                <form className="space-y-4">
-                  <div>
-                    <input
-                      type="text"
-                      placeholder="שם מלא"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
-                    />
-                  </div>
-                  <div>
-                    <input
-                      type="email"
-                      placeholder="דוא״ל"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
-                    />
-                  </div>
-                  <div>
-                    <input
-                      type="tel"
-                      placeholder="טלפון נייד"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-right"
-                      required
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:scale-105"
-                  >
-                    שלח פרטים
-                  </button>
-                </form>
-                
-                {/* Hero Image - positioned to overlap with form on desktop only */}
-                <div className="hidden lg:block absolute -left-72 top-1/2 transform -translate-y-1/2">
-                  <img
-                    src="/images/001.png"
-                    alt="Business professional with laptop"
-                    className="max-w-md"
-                    style={{ maxHeight: '500px', objectFit: 'contain' }}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Hero />
 
         {/* Features Section */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-10 md:py-16 bg-gray-50">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold text-gray-900 mb-4">למה לבחור בנו?</h2>
@@ -173,83 +90,59 @@ export default function Home() {
               </p>
             </div>
             
-                         <div className="grid md:grid-cols-3 gap-8">
+                         <div className="grid md:grid-cols-3 gap-3 md:gap-8">
                {/* Card 1 */}
-               <div className="bg-white rounded-lg shadow-lg p-6 text-center">
-                 <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+               <div className="bg-white rounded-lg shadow-lg p-4 md:p-6 grid grid-cols-[auto_1fr] md:block gap-x-4 items-center text-right md:text-center">
+                 <div className="row-span-2 w-12 h-12 md:w-16 md:h-16 bg-blue-100 rounded-full flex items-center justify-center md:mx-auto md:mb-4">
                    <i className="fas fa-lightbulb text-2xl text-blue-600"></i>
                  </div>
-                 <h3 className="text-xl font-bold text-gray-900 mb-3">ניתוח AI חכם</h3>
-                 <p className="text-gray-600">מקבל תובנות מדויקות תוך שניות</p>
+                 <h3 className="text-lg md:text-xl font-bold text-gray-900 md:mb-3">ניתוח AI חכם</h3>
+                 <p className="text-gray-600">קבלו תובנות מדויקות תוך שניות</p>
                </div>
 
                {/* Card 2 */}
-               <div className="bg-white rounded-lg shadow-lg p-6 text-center">
-                 <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+               <div className="bg-white rounded-lg shadow-lg p-4 md:p-6 grid grid-cols-[auto_1fr] md:block gap-x-4 items-center text-right md:text-center">
+                 <div className="row-span-2 w-12 h-12 md:w-16 md:h-16 bg-blue-100 rounded-full flex items-center justify-center md:mx-auto md:mb-4">
                    <i className="fas fa-check-circle text-2xl text-blue-600"></i>
                  </div>
-                 <h3 className="text-xl font-bold text-gray-900 mb-3">הערכת כדאיות מיידית</h3>
+                 <h3 className="text-lg md:text-xl font-bold text-gray-900 md:mb-3">הערכת כדאיות מיידית</h3>
                  <p className="text-gray-600">חישוב החזר השקעה, רווחיות וסיכונים</p>
                </div>
 
                {/* Card 3 */}
-               <div className="bg-white rounded-lg shadow-lg p-6 text-center">
-                 <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+               <div className="bg-white rounded-lg shadow-lg p-4 md:p-6 grid grid-cols-[auto_1fr] md:block gap-x-4 items-center text-right md:text-center">
+                 <div className="row-span-2 w-12 h-12 md:w-16 md:h-16 bg-blue-100 rounded-full flex items-center justify-center md:mx-auto md:mb-4">
                    <i className="fas fa-file-alt text-2xl text-blue-600"></i>
                  </div>
-                 <h3 className="text-xl font-bold text-gray-900 mb-3">עובד עם הקבצים שלך</h3>
-                 <p className="text-gray-600">דוחות, אקסלים ומידע שאתה מזין</p>
+                 <h3 className="text-lg md:text-xl font-bold text-gray-900 md:mb-3">עובד עם הקבצים שלכם</h3>
+                 <p className="text-gray-600">דוחות, אקסלים ומידע שאתם מזינים</p>
                </div>
              </div>
           </div>
         </section>
 
-        {/* Tech Stack Logos Section */}
-        <section className="py-12 bg-blue-900">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-                מבוסס על הטכנולוגיות המובילות בעולם
-              </h2>
-            </div>
-            
-            <div className="flex flex-wrap justify-center items-center gap-8 lg:gap-12">
-              {/* Vercel */}
-              <div className="text-center">
-                <div className="w-20 h-20 bg-blue-400 rounded-lg flex items-center justify-center mb-3 shadow-lg">
-                  <i className="fas fa-play text-3xl text-white transform rotate-90"></i>
-                </div>
-                <p className="text-white font-medium">Vercel</p>
-              </div>
-
-              {/* Next.js */}
-              <div className="text-center">
-                <div className="w-20 h-20 bg-blue-400 rounded-lg flex items-center justify-center mb-3 shadow-lg">
-                  <i className="fas fa-chevron-right text-3xl text-white"></i>
-                </div>
-                <p className="text-white font-medium">Next.js</p>
-              </div>
-
-              {/* Supabase */}
-              <div className="text-center">
-                <div className="w-20 h-20 bg-blue-400 rounded-lg flex items-center justify-center mb-3 shadow-lg">
-                  <i className="fas fa-bolt text-3xl text-white"></i>
-                </div>
-                <p className="text-white font-medium">Supabase</p>
-              </div>
-
-              {/* OpenAI */}
-              <div className="text-center">
-                <div className="w-20 h-20 bg-blue-400 rounded-lg flex items-center justify-center mb-3 shadow-lg">
-                  <img 
-                    src="/images/icon01.png" 
-                    alt="OpenAI" 
-                    className="w-12 h-12 object-contain"
-                  />
-                </div>
-                <p className="text-white font-medium">OpenAI</p>
-              </div>
-            </div>
+        {/* How uploaded files are kept. Every line here must stay true of the code. */}
+        <section className="py-14 bg-navy text-white">
+          <div className="container mx-auto px-4 max-w-5xl">
+            <h2 className="text-3xl lg:text-4xl font-bold text-center mb-10 text-white">
+              איך נשמרים המסמכים שאתם מעלים
+            </h2>
+            <ul className="list-none p-0 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
+              {[
+                { icon: 'fa-lock', title: 'לא פתוחים לציבור', text: 'הקבצים והדוח נשמרים באחסון פרטי. הגישה אליהם היא לכם ולצוות SmartRisk המורשה.' },
+                { icon: 'fa-clock', title: 'קישורים שפג תוקפם', text: 'צפייה באתר נפתחת בקישור קצר מועד. הקישור לדוח שנשלח אליכם תקף 30 יום.' },
+                { icon: 'fa-microchip', title: 'ניתוח בעזרת AI', text: 'לצורך הפקת הדוח המסמכים מעובדים על ידי ספק AI חיצוני, בחיבור מוצפן.' },
+              ].map((item) => (
+                <li key={item.title} className="bg-white/10 rounded-xl p-6 text-center">
+                  <i className={`fas ${item.icon} text-2xl text-[#A9C1F5] mb-3`} aria-hidden="true"></i>
+                  <h3 className="text-xl font-bold mb-2 text-white">{item.title}</h3>
+                  <p className="text-[#C9D6F2]">{item.text}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="text-center mt-8">
+              <a href="/privacy" className="text-white underline">מדיניות הפרטיות המלאה</a>
+            </p>
           </div>
         </section>
 
@@ -261,46 +154,46 @@ export default function Home() {
               <p className="text-xl text-gray-600">התוצאות שלנו מדברות בעד עצמן</p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-8">
               {/* Card 1 - Time Savings */}
-              <div className="bg-white rounded-lg shadow-lg p-6 text-center">
+              <div className="bg-white rounded-lg shadow-lg p-4 md:p-6 text-center">
                 <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <i className="fas fa-clock text-2xl text-blue-600"></i>
                 </div>
-                <div className="text-4xl md:text-5xl font-bold text-gray-800 mb-2">
+                <div className="text-3xl md:text-5xl font-bold text-gray-800 mb-2">
                   {animatedNumbers.timeSavings}%
                 </div>
                 <p className="text-gray-600">חיסכון בזמן קבלת החלטות</p>
               </div>
 
               {/* Card 2 - Businesses Analyzed */}
-              <div className="bg-white rounded-lg shadow-lg p-6 text-center">
+              <div className="bg-white rounded-lg shadow-lg p-4 md:p-6 text-center">
                 <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <i className="fas fa-file-alt text-2xl text-blue-600"></i>
                 </div>
-                <div className="text-4xl md:text-5xl font-bold text-gray-800 mb-2">
+                <div className="text-3xl md:text-5xl font-bold text-gray-800 mb-2">
                   {animatedNumbers.businessesAnalyzed}+
                 </div>
                 <p className="text-gray-600">עסקים שנותחו</p>
               </div>
 
               {/* Card 3 - Customer Satisfaction */}
-              <div className="bg-white rounded-lg shadow-lg p-6 text-center">
+              <div className="bg-white rounded-lg shadow-lg p-4 md:p-6 text-center">
                 <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <i className="fas fa-check-circle text-2xl text-blue-600"></i>
                 </div>
-                <div className="text-4xl md:text-5xl font-bold text-gray-800 mb-2">
+                <div className="text-3xl md:text-5xl font-bold text-gray-800 mb-2">
                   {animatedNumbers.customerSatisfaction}%
                 </div>
                 <p className="text-gray-600">שביעות רצון לקוחות</p>
               </div>
 
               {/* Card 4 - Risk Analysis Accuracy */}
-              <div className="bg-white rounded-lg shadow-lg p-6 text-center">
+              <div className="bg-white rounded-lg shadow-lg p-4 md:p-6 text-center">
                 <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <i className="fas fa-search text-2xl text-blue-600"></i>
                 </div>
-                <div className="text-4xl md:text-5xl font-bold text-gray-800 mb-2">
+                <div className="text-3xl md:text-5xl font-bold text-gray-800 mb-2">
                   {animatedNumbers.riskAccuracy}%
                 </div>
                 <p className="text-gray-600">דיוק בניתוח סיכונים</p>
@@ -310,51 +203,50 @@ export default function Home() {
         </section>
 
         {/* How it Works Section */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-10 md:py-16 bg-gray-50">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
-              <p className="text-xl text-primary font-semibold mb-2">התכונות שלנו</p>
-              <h2 className="text-5xl font-bold mb-8" style={{ color: '#2563eb' }}>איך זה עובד?</h2>
+              <h2 className="text-4xl md:text-5xl font-bold mb-8 text-navy">איך זה עובד?</h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                תהליך פשוט בארבעה שלבים שיעזור לך לקבל את כל המידע הדרוש<br></br>לקבלת החלטה מושכלת:
+                תהליך פשוט בארבעה שלבים שיעזור לכם לקבל את כל המידע הדרוש<br></br>לקבלת החלטה מושכלת:
               </p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-8">
               {/* Step 1 - Business Details */}
-              <div className="bg-white rounded-xl shadow-lg p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 border border-gray-100">
-                <div className="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6">
+              <div className="bg-white rounded-xl shadow-lg p-4 md:p-6 grid grid-cols-[auto_1fr] md:block gap-x-4 content-start hover:-translate-y-1 hover:shadow-xl transition-all duration-300 border border-gray-100">
+                <div className="row-span-2 w-12 h-12 md:w-16 md:h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 md:mb-6">
                   <i className="fas fa-building text-2xl"></i>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3 text-right">הזנת פרטי העסק</h3>
-                <p className="text-gray-600 text-right">הזן את המידע הבסיסי אודות העסק שאתה שוקל לרכוש, כולל תחום פעילות, גודל ומיקום</p>
+                <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-1 md:mb-3 text-right">פרטי העסק</h3>
+                <p className="text-gray-600 text-right">הזינו את המידע הבסיסי אודות העסק שאתם שוקלים לרכוש, כולל תחום פעילות, גודל ומיקום</p>
               </div>
               
               {/* Step 2 - Upload Financial Reports */}
-              <div className="bg-white rounded-xl shadow-lg p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 border border-gray-100">
-                <div className="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6">
+              <div className="bg-white rounded-xl shadow-lg p-4 md:p-6 grid grid-cols-[auto_1fr] md:block gap-x-4 content-start hover:-translate-y-1 hover:shadow-xl transition-all duration-300 border border-gray-100">
+                <div className="row-span-2 w-12 h-12 md:w-16 md:h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 md:mb-6">
                   <i className="fas fa-cloud-upload-alt text-2xl"></i>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3 text-right">העלאת דוחות כספיים</h3>
-                <p className="text-gray-600 text-right">העלה דוחות כספיים, קבצי אקסל ומסמכים נוספים המתארים את פעילות העסק</p>
+                <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-1 md:mb-3 text-right">העלאת דוחות כספיים</h3>
+                <p className="text-gray-600 text-right">העלו דוחות כספיים, קבצי אקסל ומסמכים נוספים המתארים את פעילות העסק</p>
               </div>
               
               {/* Step 3 - AI Analysis */}
-              <div className="bg-white rounded-xl shadow-lg p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 border border-gray-100">
-                <div className="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6">
+              <div className="bg-white rounded-xl shadow-lg p-4 md:p-6 grid grid-cols-[auto_1fr] md:block gap-x-4 content-start hover:-translate-y-1 hover:shadow-xl transition-all duration-300 border border-gray-100">
+                <div className="row-span-2 w-12 h-12 md:w-16 md:h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 md:mb-6">
                   <i className="fas fa-microchip text-2xl"></i>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3 text-right">ניתוח חכם מבוסס AI</h3>
+                <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-1 md:mb-3 text-right">ניתוח חכם מבוסס AI</h3>
                 <p className="text-gray-600 text-right">המערכת מנתחת את כל הנתונים באמצעות אלגוריתמים מתקדמים ולמידת מכונה</p>
               </div>
               
               {/* Step 4 - Detailed Report */}
-              <div className="bg-white rounded-xl shadow-lg p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 border border-gray-100">
-                <div className="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6">
+              <div className="bg-white rounded-xl shadow-lg p-4 md:p-6 grid grid-cols-[auto_1fr] md:block gap-x-4 content-start hover:-translate-y-1 hover:shadow-xl transition-all duration-300 border border-gray-100">
+                <div className="row-span-2 w-12 h-12 md:w-16 md:h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 md:mb-6">
                   <i className="fas fa-chart-bar text-2xl"></i>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3 text-right">קבלת דוח מפורט</h3>
-                <p className="text-gray-600 text-right">קבל דוח מקיף עם תובנות והמלצות לגבי הסיכונים והכדאיות של רכישת העסק</p>
+                <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-1 md:mb-3 text-right">קבלת דוח מפורט</h3>
+                <p className="text-gray-600 text-right">קבלו דוח מקיף עם תובנות והמלצות לגבי הסיכונים והכדאיות של רכישת העסק</p>
               </div>
             </div>
           </div>
@@ -365,7 +257,7 @@ export default function Home() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <p className="text-xl text-primary font-semibold mb-2">לקוחות מרוצים</p>
-              <h2 className="text-5xl font-bold mb-8" style={{ color: '#2563eb' }}>מה אומרים עלינו</h2>
+              <h2 className="text-4xl md:text-5xl font-bold mb-8 text-navy">מה אומרים עלינו</h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 אלפי לקוחות כבר השתמשו בשירות שלנו לקבלת החלטות עסקיות חכמות יותר
               </p>
@@ -459,18 +351,13 @@ export default function Home() {
         {/* CTA Section */}
         <section className="py-20 bg-gray-50">
           <div className="container mx-auto px-4 text-center">
-            <h2 className="text-4xl font-bold text-gray-900 mb-6">
+            <h2 className="text-4xl font-bold text-navy mb-6">
               מוכנים להתחיל?
             </h2>
             <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-              צרו קשר עכשיו וקבלו ניתוח מקצועי שיעזור לכם לקבל החלטה מושכלת
+              העלו את הדוחות של העסק וקבלו תמונה ברורה לפני שאתם חותמים
             </p>
-            <a
-              href="/contact"
-              className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 px-8 rounded-xl text-lg transition-all duration-200 transform hover:scale-105"
-            >
-              צור קשר עכשיו
-            </a>
+            <HeroActions className="justify-center mx-auto" />
           </div>
         </section>
       </main>

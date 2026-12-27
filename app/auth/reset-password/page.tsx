@@ -79,7 +79,7 @@ const ResetPasswordPage = () => {
             איפוס סיסמה
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600">
-            הזן סיסמה חדשה לחשבונך
+            הזינו סיסמה חדשה לחשבונכם
           </p>
         </div>
 
@@ -101,13 +101,13 @@ const ResetPasswordPage = () => {
             <FiCheckCircle className="mx-auto h-12 w-12 text-green-500 mb-4" />
             <h3 className="text-lg font-medium text-green-900 mb-2">הסיסמה שונתה בהצלחה</h3>
             <p className="text-sm text-green-700 mb-4">
-              הסיסמה שלך עודכנה בהצלחה. הנך מועבר למסך ההתחברות...
+              הסיסמה שלכם עודכנה בהצלחה. הנך מועבר למסך ההתחברות...
             </p>
             <Link
               href="/auth/login"
               className="inline-block py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
             >
-              התחבר עכשיו
+              התחברו עכשיו
             </Link>
           </div>
         ) : (

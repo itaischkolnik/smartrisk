@@ -3,6 +3,7 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import PageHeader from '../components/PageHeader';
 
 export default function AboutPage() {
   return (
@@ -18,25 +19,10 @@ export default function AboutPage() {
       {/* Navbar */}
       <Navbar />
       
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-16 relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary-dark opacity-90"></div>
-          <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-primary-light opacity-10 animate-pulse"></div>
-          <div className="absolute bottom-10 right-20 w-96 h-96 rounded-full bg-secondary opacity-10 animate-pulse" style={{ animationDelay: '1s' }}></div>
-        </div>
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight text-white">
-              אודות SmartRisk
-            </h1>
-            <p className="text-xl mb-8 text-white opacity-90 leading-relaxed">
-              מרכז הידע והליווי לעסקאות קנייה ומכירה של עסקים בישראל
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        title="אודות SmartRisk"
+        subtitle="מרכז הידע והליווי לעסקאות קנייה ומכירה של עסקים בישראל"
+      />
 
       {/* Main Content */}
       <section className="py-16 bg-gray-50">
@@ -68,7 +54,7 @@ export default function AboutPage() {
                 <hr className="my-8 border-gray-300" />
                 <h2 className="text-2xl font-bold text-gray-900 mb-4">המשימה שלנו פשוטה:</h2>
                 <p className="mb-6">
-                  לעזור לך לקבל החלטות עסקיות מתוך ידע וביטחון, להימנע ממלכודות מיותרות, ולבנות את הדרך שלך להצלחה.
+                  לעזור לכם לקבל החלטות עסקיות מתוך ידע וביטחון, להימנע ממלכודות מיותרות, ולבנות את הדרך שלכם להצלחה.
                 </p>
               </div>
             </div>

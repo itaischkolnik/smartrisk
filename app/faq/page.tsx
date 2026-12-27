@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import PageHeader from '../components/PageHeader';
 
 interface FAQItem {
   question: string;
@@ -23,7 +24,7 @@ export default function FAQPage() {
     },
     {
       question: "אני מפחד שהמידע יגיע לצד שלישי או שיפרצו לי לנתונים.",
-      answer: "שמירה על פרטיותך ואבטחת המידע שלך היא ערך עליון אצלנו. כל הנתונים מוצפנים ואינם מועברים לאף גורם אחר."
+      answer: "שמירה על פרטיותך ואבטחת המידע שלך היא ערך עליון אצלנו. הקבצים נשמרים באחסון פרטי, ומעובדים על ידי ספקי שירות הפועלים עבורנו (כולל ספק AI) לצורך הפקת הדוח בלבד."
     },
     {
       question: "תוך כמה זמן אקבל את הדוח?",
@@ -35,7 +36,7 @@ export default function FAQPage() {
     },
     {
       question: "זה לא עוד דוח גנרי?",
-      answer: "ממש לא. כל דוח מותאם אישית לעסק שלך ומבוסס על נתונים פיננסיים, מגמות שוק, תחרות, עובדים ועוד. לא תקבל תבנית – תקבל תובנות ממוקדות ומעשיות."
+      answer: "ממש לא. כל דוח מותאם אישית לעסק שלכם ומבוסס על נתונים פיננסיים, מגמות שוק, תחרות, עובדים ועוד. לא תקבלו תבנית – תקבלו תובנות ממוקדות ומעשיות."
     },
     {
       question: "יקר לי / המחיר גבוה.",
@@ -72,11 +73,11 @@ export default function FAQPage() {
         
         /* Override global white-on-white prevention for FAQ questions */
         .faq-section .faq-question {
-          color: white !important;
+          color: #0F1B3D !important;
         }
         
         .faq-section button .faq-question {
-          color: white !important;
+          color: #0F1B3D !important;
         }
         
         /* FAQ Answer Animation Styles */
@@ -107,25 +108,10 @@ export default function FAQPage() {
       {/* Navbar */}
       <Navbar />
       
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-16 relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary-dark opacity-90"></div>
-          <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-primary-light opacity-10 animate-pulse"></div>
-          <div className="absolute bottom-10 right-20 w-96 h-96 rounded-full bg-secondary opacity-10 animate-pulse" style={{ animationDelay: '1s' }}></div>
-        </div>
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight text-white">
-              שאלות נפוצות
-            </h1>
-            <p className="text-xl mb-8 text-white opacity-90 leading-relaxed">
-              תשובות לשאלות הנפוצות ביותר על השירות שלנו
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        title="שאלות נפוצות"
+        subtitle="תשובות לשאלות הנפוצות ביותר על השירות שלנו"
+      />
 
       {/* FAQ Section */}
       <section className="faq-section py-16 bg-white">
@@ -133,22 +119,13 @@ export default function FAQPage() {
           <div className="max-w-4xl mx-auto">
                          <div className="space-y-8">
               {faqData.map((item, index) => (
-                <div key={index} className="bg-white shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg overflow-hidden" style={{ border: 'none' }}>
+                <div key={index} className="bg-white border border-[#DDE5F3] rounded-lg overflow-hidden">
                                                                                                                            <button
                          onClick={() => toggleItem(index)}
-                         className="w-full px-8 py-6 text-right transition-all duration-300 flex items-center group rounded-t-lg"
-                         style={{ 
-                           backgroundColor: '#2563eb',
-                           color: 'white',
-                           border: 'none',
-                           outline: 'none'
-                         }}
-                         onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#1d4ed8'}
-                         onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#2563eb'}
-                       >
-                         <div className="flex-shrink-0 bg-white bg-opacity-20 rounded-full p-2 group-hover:bg-opacity-30 transition-all duration-300 ml-4">
+                         className="w-full px-8 py-6 text-right transition-colors duration-200 flex items-center group rounded-t-lg bg-white hover:bg-surface text-navy">
+                         <div className="flex-shrink-0 bg-surface rounded-full p-2 group-hover:bg-white transition-all duration-300 ml-4">
                            <svg
-                             className={`faq-icon w-5 h-5 text-white ${
+                             className={`faq-icon w-5 h-5 text-primary ${
                                openItem === index ? 'rotated' : ''
                              }`}
                              fill="none"

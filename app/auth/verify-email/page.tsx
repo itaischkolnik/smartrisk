@@ -26,11 +26,11 @@ const VerifyEmailPage = () => {
           <p className="text-lg text-gray-700 mb-6">
             שלחנו הודעת אימות אל:
             <br />
-            <span className="font-bold">{email || 'כתובת האימייל שלך'}</span>
+            <span className="font-bold">{email || 'כתובת האימייל שלכם'}</span>
           </p>
 
           <p className="text-sm text-gray-600 mb-8">
-            נא לאמת את כתובת האימייל שלך על ידי לחיצה על הקישור שנשלח אליך.
+            נא לאמת את כתובת האימייל שלכם על ידי לחיצה על הקישור שנשלח אליכם.
             <br />
             לאחר האימות, תוכל להתחבר למערכת.
           </p>
@@ -48,10 +48,10 @@ const VerifyEmailPage = () => {
               className="inline-block w-full py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
               onClick={() => {
                 // This would resend the verification email
-                alert('שלחנו אימייל אימות חדש לכתובת שלך');
+                alert('שלחנו אימייל אימות חדש לכתובת שלכם');
               }}
             >
-              שלח אימייל אימות שוב
+              שלחו אימייל אימות שוב
             </button>
           </div>
         </div>

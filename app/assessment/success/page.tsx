@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { FiCheckCircle } from 'react-icons/fi';
+import { fileHref } from '../../utils/files';
 
 export default function SuccessPage() {
   const searchParams = useSearchParams();
@@ -73,7 +74,7 @@ export default function SuccessPage() {
                 <p className="text-gray-700">מכינים את דוח הניתוח שלך... התהליך יכול לקחת כמה דקות, אפשר להמתין כאן או לחזור מאוחר יותר.</p>
               )}
               {status === 'completed' && pdfUrl && (
-                <a href={pdfUrl} target="_blank" rel="noopener noreferrer" className="inline-block text-white font-bold px-6 py-3 rounded-lg" style={{ backgroundColor: '#16a34a' }}>
+                <a href={fileHref(pdfUrl)} target="_blank" rel="noopener noreferrer" className="inline-block text-white font-bold px-6 py-3 rounded-lg" style={{ backgroundColor: '#16a34a' }}>
                   הורדת הדוח (PDF)
                 </a>
               )}

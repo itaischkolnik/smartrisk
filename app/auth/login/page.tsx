@@ -201,7 +201,7 @@ const LoginPage = () => {
                     autoComplete="email"
                     required
                     className="futuristic-input w-full px-4 pr-10 py-3 rounded-xl border border-gray-200 text-gray-800 focus:outline-none focus:ring-1 focus:ring-primary text-right"
-                    placeholder="הכנס את כתובת האימייל שלך"
+                    placeholder="הכניסו את כתובת האימייל שלכם"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
@@ -223,7 +223,7 @@ const LoginPage = () => {
                     autoComplete="current-password"
                     required
                     className="futuristic-input w-full pl-10 pr-10 px-4 py-3 rounded-xl border border-gray-200 text-gray-800 focus:outline-none focus:ring-1 focus:ring-primary text-right"
-                    placeholder="הכנס את הסיסמה שלך"
+                    placeholder="הכניסו את הסיסמה שלכם"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                   />
@@ -259,7 +259,7 @@ const LoginPage = () => {
                   <div className="w-full border-t border-gray-300"></div>
                 </div>
                 <div className="relative flex justify-center text-sm">
-                  <span className="px-2 bg-white text-gray-500">או התחבר באמצעות</span>
+                  <span className="px-2 bg-white text-gray-500">או התחברו באמצעות</span>
                 </div>
               </div>
 

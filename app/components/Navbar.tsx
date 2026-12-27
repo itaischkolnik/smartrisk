@@ -9,11 +9,11 @@ import { supabase } from '../utils/supabase';
 
 // Navigation links that appear in both desktop and mobile menus
 const STATIC_LINKS = [
-  { href: '/about', label: 'אודות' },
   { href: '/features', label: 'תכונות' },
-  { href: '/faq', label: 'שאלות נפוצות' },
-  { href: '/articles', label: 'מאמרים' },
   { href: '/pricing', label: 'תמחור' },
+  { href: '/articles', label: 'מאמרים' },
+  { href: '/faq', label: 'שאלות נפוצות' },
+  { href: '/about', label: 'אודות' },
   { href: '/contact', label: 'צור קשר' }
 ];
 
@@ -426,17 +426,6 @@ const Navbar = () => {
                   </Link>
                 ))}
                 
-                {/* Last static link: contact */}
-                <Link
-                  key={`desk-${STATIC_LINKS[5].href}`}
-                  href={STATIC_LINKS[5].href}
-                  className="text-gray-600 hover:text-primary transition duration-300 px-2 py-1 text-rtl no-underline"
-                >
-                  {STATIC_LINKS[5].label}
-                </Link>
-
-
-
                 {isRefreshing && mounted && (
                   <div className="flex items-center text-blue-500 text-sm">
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-500"></div>
@@ -453,12 +442,6 @@ const Navbar = () => {
                   className="text-gray-600 hover:text-primary transition duration-300 px-3 py-2 text-rtl no-underline"
                 >
                   התחברות
-                </Link>
-                <Link
-                  href="/auth/signup"
-                  className="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-dark transition duration-300 text-rtl no-underline"
-                >
-                  הרשמה חינם
                 </Link>
                 <AccessibilityPanel />
               </div>

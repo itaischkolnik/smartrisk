@@ -3,6 +3,7 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import PageHeader from '../components/PageHeader';
 
 export default function FeaturesPage() {
   return (
@@ -18,25 +19,10 @@ export default function FeaturesPage() {
       {/* Navbar */}
       <Navbar />
       
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-16 relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary-dark opacity-90"></div>
-          <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-primary-light opacity-10 animate-pulse"></div>
-          <div className="absolute bottom-10 right-20 w-96 h-96 rounded-full bg-secondary opacity-10 animate-pulse" style={{ animationDelay: '1s' }}></div>
-        </div>
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight text-white">
-              התכונות שלנו
-        </h1>
-            <p className="text-xl mb-8 text-white opacity-90 leading-relaxed">
-              כלים מקצועיים וטכניקות מתקדמות לעסקאות עסקיות מוצלחות
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        title="התכונות שלנו"
+        subtitle="כלים מקצועיים וטכניקות מתקדמות לעסקאות עסקיות מוצלחות"
+      />
 
       {/* Main Content */}
       <section className="py-16 bg-gray-50">
@@ -191,7 +177,7 @@ export default function FeaturesPage() {
                 <div className="bg-gradient-to-r from-purple-50 to-purple-100 rounded-lg p-6">
                   <h3 className="text-xl font-semibold text-gray-800 mb-4">התאמה אישית</h3>
                   <p className="text-gray-700 leading-relaxed">
-                    כל ניתוח מותאם ספציפית לעסק שלך, לתחום שלך ולמטרות שלך. 
+                    כל ניתוח מותאם ספציפית לעסק שלכם, לתחום שלכם ולמטרות שלכם. 
                     אין פתרונות "אחד מתאים לכולם".
                   </p>
                 </div>

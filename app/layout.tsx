@@ -6,6 +6,14 @@ import { AuthClientProvider } from "./contexts/AuthClientContext";
 const heebo = Heebo({ subsets: ["hebrew", "latin"], variable: "--font-heebo", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.smartrisk.co.il'),
+  openGraph: {
+    type: 'website',
+    locale: 'he_IL',
+    siteName: 'SmartRisk',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'SmartRisk - ניתוח סיכונים לפני רכישת עסק' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
   viewport: {
     width: 'device-width',
     initialScale: 1,

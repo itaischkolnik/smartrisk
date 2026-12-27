@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { FiX, FiFileText, FiUser, FiCalendar, FiBriefcase, FiMapPin, FiMail, FiPhone, FiDownload, FiTrash2 } from 'react-icons/fi';
 import { Assessment, AssessmentData, File, Profile } from '../../types/admin';
 import { getFieldLabel, getSectionLabel, getValueLabel } from '@/utils/fieldLabels';
+import { fileHref } from '../../utils/files';
 
 interface AssessmentDetailModalProps {
   assessment: Assessment | null;
@@ -433,7 +434,7 @@ const AssessmentDetailModal: React.FC<AssessmentDetailModalProps> = ({ assessmen
                         </div>
                         <div className="flex items-center space-x-2">
                           <a
-                            href={file.file_url}
+                            href={fileHref(file.file_url)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="p-2 text-cyan-600 hover:text-cyan-700 hover:bg-cyan-50 rounded-xl transition-all duration-200 hover:shadow-sm"

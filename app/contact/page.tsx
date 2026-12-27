@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import PageHeader from '../components/PageHeader';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -59,17 +60,10 @@ export default function ContactPage() {
       
       <Navbar />
       
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-16 relative overflow-hidden">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            צור קשר
-          </h1>
-          <p className="text-xl text-white opacity-90 max-w-2xl mx-auto">
-            יש לך שאלה או רוצה לקבל ייעוץ מקצועי? אנחנו כאן לעזור לך לקבל החלטות עסקיות נכונות ובטוחות.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        title="צור קשר"
+        subtitle="יש לכם שאלה או רוצים לקבל ייעוץ מקצועי? אנחנו כאן כדי לעזור לכם לקבל החלטות עסקיות נכונות ובטוחות."
+      />
 
       {/* Contact Form Section */}
       <section style={{
@@ -86,7 +80,7 @@ export default function ContactPage() {
               border: '1px solid #f3f4f6'
             }}>
               <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
-                שלח לנו הודעה
+                שלחו לנו הודעה
               </h2>
 
               {submitMessage && (
@@ -142,7 +136,7 @@ export default function ContactPage() {
                       textAlign: 'right',
                       outline: 'none'
                     }}
-                    placeholder="הכנס את מספר הטלפון שלך"
+                    placeholder="הכניסו את מספר הטלפון שלכם"
                   />
                 </div>
 
@@ -165,7 +159,7 @@ export default function ContactPage() {
                       textAlign: 'right',
                       outline: 'none'
                     }}
-                    placeholder="הכנס את כתובת האימייל שלך"
+                    placeholder="הכניסו את כתובת האימייל שלכם"
                   />
                 </div>
 
@@ -208,7 +202,7 @@ export default function ContactPage() {
                     transition: 'all 0.2s'
                   }}
                 >
-                  {isSubmitting ? 'שולח...' : 'שלח'}
+                  {isSubmitting ? 'שולח...' : 'שלחו'}
                 </button>
               </form>
 

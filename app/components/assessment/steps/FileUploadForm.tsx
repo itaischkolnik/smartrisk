@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { FiUpload, FiFile, FiTrash, FiDownload, FiRefreshCw, FiCheck } from 'react-icons/fi';
+import { fileHref } from '../../../utils/files';
 
 interface UploadedFile {
   id: string;
@@ -296,7 +297,7 @@ const FileUploadForm: React.FC<{ assessmentId?: string }> = ({ assessmentId }) =
                 </div>
                 <div className="flex items-center space-x-2">
                   <a
-                    href={file.file_url}
+                    href={fileHref(file.file_url)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-green-600 hover:text-green-500"

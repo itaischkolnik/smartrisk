@@ -36,6 +36,8 @@ module.exports = {
           dark: 'var(--secondary-dark)',
           light: 'var(--secondary-light)',
         },
+        navy: '#0F1B3D',
+        surface: '#EAF0FA',
         success: 'var(--success)',
         warning: 'var(--warning)',
         danger: 'var(--danger)',
